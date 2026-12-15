@@ -64,7 +64,8 @@ Har yangilanishda versiya raqamini oshiring: `index.html` → `app.js?v=N`, `sty
    node tools/verify-lessons.mjs NN     # dars tuzilmasi va har bir javob
    node tools/check-slides.mjs NN       # slaydlar 1280×720 ga sig'adi
    node tools/pdf-uy.mjs NN             # uyga vazifa PDF
-   node tools/e2e.mjs                   # sayt oqimi (lokal, DEMO sozlama bilan — Firebase'ga yozmaydi)
+   node tools/check-stage.mjs 1            # bosqichlar ketma-ket ochilishi (o'quvchi sifatida)
+node tools/e2e.mjs                   # sayt oqimi (lokal, DEMO sozlama bilan — Firebase'ga yozmaydi)
    ```
 3. `data.js` → `READY` ga dars raqamini qo'shing, versiyani oshiring, push qiling.
 

@@ -2,7 +2,7 @@
 import { serve, launch, useDemo } from "./lib.mjs";
 import { STAGES, PASS } from "../data.js";
 const S = +(process.argv[2] || 1); // tekshiriladigan bosqich indeksi (0 dan)
-const { srv, url } = await serve(); const b = await launch(); const p = await b.newPage(); await useDemo(p);
+const local = process.env.BASE ? null : await serve(); const srv = local?.srv, url = process.env.BASE || local.url; const b = await launch(); const p = await b.newPage(); await useDemo(p);
 const errs = []; p.on("pageerror", (e) => errs.push(e.message));
 let bad = 0; const ok = (c, m) => { console.log(`  ${c ? "✓" : "✗"} ${m}`); if (!c) bad++; };
 await p.setViewport({ width: 390, height: 844 });
@@ -44,4 +44,4 @@ ok((await p.$eval(".result h2", (e) => e.textContent)) === "100%", "hammasi to'g
 ok((await ek((s) => window.__ek.me.stage[s], S)) === 100, "natija saqlandi");
 console.log("xatolar:", errs.length ? errs : "yo'q"); if (errs.length) bad++;
 console.log(bad ? `✗ ${bad} ta muammo` : "✓ Bosqich oqimi to'g'ri");
-await b.close(); srv.close(); process.exit(bad ? 1 : 0);
+await b.close(); srv?.close(); process.exit(bad ? 1 : 0);
