@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Namuna — prezentatsiya shabloni</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Nunito:wght@800;900&display=swap">
+<link rel="stylesheet" href="deck.css?v=1">
+</head>
+<body>
+<!--
+  QO'LLANMA (yangi SNN.html yozish uchun):
+  • Har slayd: <section class="slide">…</section>  (.center — markazga, .top — tepadan boshlash)
+  • Qadam-baqadam ochiladigan element: class="step"
+  • Kirish animatsiyalari: a-up a-down a-left a-right a-pop a-fade a-zoom a-spin; kechikish: style="--d:.6s"
+  • Takrorlanuvchi: float pulse wiggle orbit (kirish klassi bilan bitta elementda ham ishlaydi)
+  • Chiziladigan chiziq (SVG): <path pathLength="1" class="draw" …>
+  • DIQQAT: kirish animatsiyasi (a-*) CSS transform ishlatadi. SVG'da transform="…" atributi bor elementga a-* qo'ymang —
+    ichiga <g class="a-pop">…</g> qo'ying. Takrorlanuvchi klasslar (float/pulse/wiggle/orbit) transform atributi bilan ham ishlaydi.
+    orbit: aylanish markazini style="--ox:50px 50px" bilan bering (SVG koordinatalari).
+  • Kartochkalar: .card.def (ta'rif) .card.tip (maslahat) .card.fact (fakt) .card.ok; ajratish: <mark>
+  • Misol: <div class="ex"><span class="en">I am a student.</span><button class="say" data-say="I am a student.">🔊</button><span class="uz">Men talabaman.</span></div>
+  • Lug'at: .vocab > .v (svg + .w + .tr + .uz + .say)
+  • Har slayd barcha .step ochiq holda 1280×720 ga sig'ishi shart (tools/check-slides.mjs).
+-->
+<div class="deck">
+
+  <!-- 1. Titul -->
+  <section class="slide center">
+    <span class="kicker a-down">1-bosqich · 0-dars</span>
+    <h1 class="a-zoom">Namuna slaydlar</h1>
+    <p class="mut a-up" style="--d:.4s">Prezentatsiya dvigatelining barcha imkoniyatlari</p>
+    <svg width="220" height="120" viewBox="0 0 220 120" class="a-pop float" style="--d:.7s">
+      <circle cx="110" cy="60" r="54" fill="#e11d2e"/>
+      <text x="110" y="76" text-anchor="middle" font-size="44" font-weight="900" fill="#fff">EN</text>
+    </svg>
+  </section>
+
+  <!-- 2. Bugun nimani o'rganamiz -->
+  <section class="slide">
+    <h2 class="a-right">Bugun nimani o'rganamiz?</h2>
+    <ul>
+      <li class="step">🔤 Birinchi mavzu</li>
+      <li class="step">🗣 Ikkinchi mavzu</li>
+      <li class="step">✍️ Uchinchi mavzu</li>
+    </ul>
+  </section>
+
+  <!-- 3. Qoida + jadval -->
+  <section class="slide">
+    <h2>Qoida</h2>
+    <div class="card def a-up"><p><b>To be</b> — «bo'lmoq» fe'li: <mark>am / is / are</mark></p></div>
+    <table class="t a-up" style="--d:.3s;margin-top:20px">
+      <tr><th>Olmosh</th><th>To be</th><th>Misol</th></tr>
+      <tr><td>I</td><td class="y">am</td><td>I am happy.</td></tr>
+      <tr><td>He / She / It</td><td class="g">is</td><td>She is a teacher.</td></tr>
+    </table>
+  </section>
+
+  <!-- 4. Misollar qadam-baqadam + 🔊 -->
+  <section class="slide">
+    <h2>Misollar</h2>
+    <div class="ex step"><span class="en">I am a student.</span><button class="say" data-say="I am a student.">🔊</button><span class="uz">Men talabaman.</span></div>
+    <div class="ex step"><span class="en">She is my sister.</span><button class="say" data-say="She is my sister.">🔊</button><span class="uz">U mening opam.</span></div>
+    <div class="card tip step"><p>💡 Maslahat kartochkasi</p></div>
+  </section>
+
+  <!-- 5. Animatsiyali SVG: vaqt chizig'i -->
+  <section class="slide">
+    <h2>Vaqt chizig'i (SVG)</h2>
+    <svg viewBox="0 0 1100 300" width="1100" height="300">
+      <path d="M40 160 H1060" pathLength="1" class="draw" stroke="#fff" stroke-width="6" fill="none"/>
+      <path d="M1040 140 L1068 160 L1040 180" pathLength="1" class="draw" style="--d:1.2s" stroke="#fff" stroke-width="6" fill="none"/>
+      <g class="a-pop" style="--d:.6s"><circle cx="220" cy="160" r="26" fill="#60a5fa"/><text x="220" y="240" text-anchor="middle" font-size="34" fill="#60a5fa" font-weight="900">o'tgan</text></g>
+      <g class="a-pop pulse" style="--d:1s"><circle cx="550" cy="160" r="34" fill="#e11d2e"/><text x="550" y="240" text-anchor="middle" font-size="34" fill="#ff4d5e" font-weight="900">hozir</text></g>
+      <g class="a-pop" style="--d:1.4s"><circle cx="880" cy="160" r="26" fill="#22c55e"/><text x="880" y="240" text-anchor="middle" font-size="34" fill="#22c55e" font-weight="900">kelasi</text></g>
+      <g transform="translate(550 70)"><g class="a-down" style="--d:1.8s"><text text-anchor="middle" font-size="40" fill="#fbbf24" class="wiggle">⬇</text></g></g>
+    </svg>
+  </section>
+
+  <!-- 6. So'z tartibi bloklari -->
+  <section class="slide center">
+    <h2>So'z tartibi</h2>
+    <div>
+      <span class="chip r a-left" style="--d:.2s">She</span>
+      <span class="chip y a-left" style="--d:.5s">is</span>
+      <span class="chip g a-left" style="--d:.8s">a doctor</span>
+    </div>
+    <p class="step" style="margin-top:30px">Savol: <span class="chip y">Is</span> <span class="chip r">she</span> <span class="chip g">a doctor</span>?</p>
+  </section>
+
+  <!-- 7. Lug'at -->
+  <section class="slide">
+    <h2>Lug'at</h2>
+    <div class="vocab">
+      <div class="v a-up"><svg viewBox="0 0 100 100"><circle cx="50" cy="56" r="34" fill="#e11d2e"/><path d="M50 22 q6 -14 16 -14" stroke="#22c55e" stroke-width="6" fill="none"/></svg><span class="w">apple</span><span class="tr">[ˈæpl]</span><span class="uz">olma</span><button class="say" data-say="apple">🔊</button></div>
+      <div class="v a-up" style="--d:.2s"><svg viewBox="0 0 100 100"><rect x="18" y="30" width="64" height="50" rx="6" fill="#60a5fa"/><path d="M18 30 L50 12 L82 30" fill="#fbbf24"/></svg><span class="w">house</span><span class="tr">[haʊs]</span><span class="uz">uy</span><button class="say" data-say="house">🔊</button></div>
+      <div class="v a-up" style="--d:.4s"><svg viewBox="0 0 100 100"><g class="orbit" style="--ox:50px 50px"><circle cx="50" cy="20" r="10" fill="#fbbf24"/></g><circle cx="50" cy="50" r="14" fill="#fb7185"/></svg><span class="w">sun</span><span class="tr">[sʌn]</span><span class="uz">quyosh</span><button class="say" data-say="sun">🔊</button></div>
+    </div>
+  </section>
+
+  <!-- 8. Tez savol-javob -->
+  <section class="slide">
+    <h2>Tez savol-javob</h2>
+    <p><span class="q-num">1</span> He ___ a pilot.</p>
+    <p class="step answer">→ is</p>
+    <div class="card fact step"><p>🔎 Qiziqarli fakt kartochkasi</p></div>
+  </section>
+
+  <!-- 9. Yakun -->
+  <section class="slide center">
+    <h1 class="a-zoom">Barakalla! 🎉</h1>
+    <p class="a-up" style="--d:.4s">Endi uyga vazifani bajaring.</p>
+  </section>
+
+</div>
+<script src="deck.js?v=1"></script>
+</body>
+</html>

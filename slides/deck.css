@@ -1,0 +1,131 @@
+/* Prezentatsiya dvigateli — qizil palitra. Sahna 1280×720, ekranga moslab kattalashadi. */
+:root{
+  --bg:#1a0508; --bg2:#2a0a0f; --card:#33100f; --line:#5a1f24;
+  --ink:#fff6f4; --mut:#e3b9b5;
+  --red:#e11d2e; --red2:#ff4d5e; --wine:#9f1239; --rose:#fb7185;
+  --yel:#fbbf24; --grn:#22c55e; --sky:#60a5fa;
+  --grad:linear-gradient(135deg,#e11d2e,#9f1239);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0c0204;overflow:hidden;color:var(--ink);font-family:Inter,system-ui,"Segoe UI",sans-serif}
+.deck{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:0 0}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;padding:56px 80px 64px;overflow:hidden;
+  background:radial-gradient(1200px 600px at 85% -10%,rgba(225,29,46,.35),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(159,18,57,.45),transparent 60%),var(--bg)}
+.slide.on{display:flex}
+.slide.top{justify-content:flex-start}
+.slide.center{align-items:center;text-align:center}
+.slide h1{font:900 76px/1.05 Nunito,Inter,sans-serif;margin:0 0 18px;letter-spacing:-.01em}
+.slide h2{font:900 50px/1.1 Nunito,Inter,sans-serif;margin:0 0 22px}
+.slide h3{font:800 32px/1.2 Nunito,Inter,sans-serif;margin:0 0 12px}
+.slide p,.slide li{font-size:28px;line-height:1.4;margin:0 0 12px}
+.slide ul,.slide ol{margin:0;padding-left:1.2em}
+.slide .small{font-size:22px}
+.slide .mut{color:var(--mut)}
+.kicker{display:inline-block;align-self:flex-start;font:800 22px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--grad);padding:6px 16px;border-radius:99px;margin-bottom:22px}
+.center .kicker{align-self:center}
+.big{font:900 120px/1 Nunito,sans-serif}
+mark{background:linear-gradient(transparent 12%,rgba(251,113,133,.45) 12%,rgba(251,113,133,.45) 88%,transparent 88%);color:inherit;padding:0 .12em;border-radius:6px}
+.y{color:var(--yel)} .g{color:var(--grn)} .b{color:var(--sky)} .r{color:var(--red2)} .p{color:var(--rose)}
+.en{font-weight:700}
+.uz{color:var(--mut)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cols4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:22px;padding:22px 26px}
+.card.def{border-left:8px solid var(--red)}
+.card.tip{border-left:8px solid var(--yel);background:rgba(251,191,36,.08)}
+.card.fact{border-left:8px solid var(--sky);background:rgba(96,165,250,.08)}
+.card.ok{border-left:8px solid var(--grn);background:rgba(34,197,94,.08)}
+.card p:last-child{margin-bottom:0}
+.ex{font-size:30px;margin:10px 0;padding:10px 20px;border-left:6px solid var(--red);background:rgba(225,29,46,.10);border-radius:0 16px 16px 0}
+.ex .uz{display:block;font-size:22px}
+table.t{border-collapse:collapse;font-size:26px;width:100%}
+table.t th,table.t td{border:2px solid var(--line);padding:10px 16px;text-align:left}
+table.t th{background:rgba(225,29,46,.25)}
+.chip{display:inline-block;padding:6px 18px;border-radius:14px;font-weight:800;font-size:28px;background:var(--bg2);border:2px solid var(--line);margin:4px}
+.chip.r{background:rgba(225,29,46,.25);border-color:var(--red)} .chip.y{background:rgba(251,191,36,.18);border-color:var(--yel)} .chip.g{background:rgba(34,197,94,.18);border-color:var(--grn)} .chip.b{background:rgba(96,165,250,.18);border-color:var(--sky)}
+.wrong{color:var(--red2)} .right{color:var(--grn)}
+.vocab{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.vocab .v{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:16px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.vocab .v svg{width:96px;height:96px}
+.vocab .w{font:900 34px Nunito,sans-serif}
+.vocab .tr{font-size:20px;color:var(--rose);font-family:"Segoe UI","Lucida Sans Unicode","DejaVu Sans",sans-serif}
+.vocab .uz{font-size:22px}
+.q-num{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--grad);font:900 26px Nunito;margin-right:12px;vertical-align:middle}
+.answer{color:var(--grn);font-weight:800}
+.foot{position:absolute;left:80px;bottom:22px;font-size:16px;color:var(--mut);opacity:.7}
+.say{display:inline-grid;place-items:center;width:44px;height:44px;margin-left:8px;border-radius:50%;border:2px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font-size:20px;cursor:pointer;vertical-align:middle;padding:0}
+.say:hover{border-color:var(--red2)}
+.no-tts .say{display:none}
+svg text{font-family:Nunito,Inter,sans-serif}
+
+/* Qadam-baqadam ochiladigan elementlar */
+.step{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease}
+.step.shown{opacity:1;transform:none}
+
+/* ===== Animatsiyalar =====
+   Kirish (a-*) va takrorlanuvchi (float/pulse/wiggle/orbit) klasslari bitta elementda birga ishlaydi:
+   har klass o'z animatsiyasini --ea / --la o'zgaruvchisiga yozadi, bitta qoida ularni vergul bilan birlashtiradi. */
+*{--ea:_none 0s;--la:_none 0s}
+.a-up{--ea:k-up .8s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
+.a-down{--ea:k-down .8s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
+.a-left{--ea:k-left .8s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
+.a-right{--ea:k-right .8s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
+.a-pop{--ea:k-pop .7s cubic-bezier(.3,1.6,.5,1) var(--d,0s) both}
+.a-fade{--ea:k-fade .9s ease var(--d,0s) both}
+.a-zoom{--ea:k-zoom .8s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
+.a-spin{--ea:k-spin 1s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;--ea:k-draw 1.4s ease var(--d,0s) forwards}
+.float{--la:k-float 3.2s ease-in-out calc(var(--d,0s) + .8s) infinite}
+.pulse{--la:k-pulse 1.8s ease-in-out calc(var(--d,0s) + .8s) infinite}
+.wiggle{--la:k-wiggle 2.4s ease-in-out calc(var(--d,0s) + .8s) infinite}
+.orbit{--la:k-orbit 8s linear calc(var(--d,0s)) infinite}
+/* Hali ochilmagan .step ichidagi elementlar ochilgandagina animatsiya qiladi */
+.slide :is(.a-up,.a-down,.a-left,.a-right,.a-pop,.a-fade,.a-zoom,.a-spin,.draw){animation:k-hide 0s both}
+.slide.on :is(.a-up,.a-down,.a-left,.a-right,.a-pop,.a-fade,.a-zoom,.a-spin,.draw,.float,.pulse,.wiggle,.orbit):not(.step:not(.shown)):not(.step:not(.shown) *){animation:var(--ea),var(--la)}
+svg :is(.pulse,.wiggle,.a-pop,.a-zoom,.a-spin,.float){transform-box:fill-box;transform-origin:center}
+/* orbit: --ox — aylanish markazi (SVG koordinatalarida, masalan style="--ox:50px 50px") */
+svg .orbit{transform-box:view-box;transform-origin:var(--ox,50% 50%)}
+
+@keyframes k-hide{from,to{opacity:0}}
+@keyframes k-up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes k-down{from{opacity:0;transform:translateY(-40px)}to{opacity:1;transform:none}}
+@keyframes k-left{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+@keyframes k-right{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
+@keyframes k-pop{0%{opacity:0;transform:scale(.3)}100%{opacity:1;transform:scale(1)}}
+@keyframes k-fade{from{opacity:0}to{opacity:1}}
+@keyframes k-zoom{from{opacity:0;transform:scale(1.6)}to{opacity:1;transform:none}}
+@keyframes k-spin{from{opacity:0;transform:rotate(-200deg) scale(.4)}to{opacity:1;transform:none}}
+@keyframes k-draw{to{stroke-dashoffset:0}}
+@keyframes k-float{0%,100%{translate:0 0}50%{translate:0 -12px}}
+@keyframes k-pulse{0%,100%{scale:1}50%{scale:1.08}}
+@keyframes k-wiggle{0%,100%{rotate:0deg}25%{rotate:-6deg}75%{rotate:6deg}}
+@keyframes k-orbit{to{rotate:360deg}}
+
+/* Boshqaruv paneli */
+.ctrl{position:fixed;right:14px;bottom:12px;display:flex;align-items:center;gap:8px;z-index:10;opacity:.35;transition:opacity .2s}
+.ctrl:hover,.ctrl:focus-within{opacity:1}
+.ctrl button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(40,8,12,.85);color:#fff;font-size:20px;cursor:pointer}
+.ctrl button:hover{border-color:var(--red2)}
+.count{min-width:72px;text-align:center;font:700 16px Inter;color:var(--mut);background:rgba(40,8,12,.85);border:1px solid var(--line);border-radius:99px;padding:8px 12px}
+.prog{position:fixed;left:0;top:0;height:4px;background:var(--grad);z-index:10;transition:width .3s}
+@media (pointer:coarse){.ctrl{opacity:.8}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .draw{stroke-dashoffset:0}
+  .step{opacity:0}
+  .step.shown{opacity:1;transform:none}
+}
+
+/* Chop etish: har slayd alohida sahifa, barcha qadamlar ochiq */
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{overflow:visible;height:auto;background:#fff}
+  .deck{position:static;transform:none!important;width:1280px;height:auto}
+  .slide{position:relative;display:flex!important;width:1280px;height:720px;page-break-after:always;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .step{opacity:1!important;transform:none!important}
+  *{animation:none!important;transition:none!important}
+  .draw{stroke-dashoffset:0!important}
+  .ctrl,.prog{display:none!important}
+}
