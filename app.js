@@ -1,9 +1,9 @@
 // English Kursi — butun mantiq (login, kurs, dars, admin)
-import { STAGES, TOTAL, READY, PASS, HW_PASS, LESSONS, lessonInfo, stageOf, pad, levelOf } from "./data.js?v=5";
-import { checkAns } from "./check.js?v=5";
-import { firebaseConfig, ADMIN_NAME, EMAIL_DOMAIN, SITE_URL } from "./config.js?v=5";
+import { STAGES, TOTAL, READY, PASS, HW_PASS, LESSONS, lessonInfo, stageOf, pad, levelOf } from "./data.js?v=6";
+import { checkAns } from "./check.js?v=6";
+import { firebaseConfig, ADMIN_NAME, EMAIL_DOMAIN, SITE_URL } from "./config.js?v=6";
 
-const VER = "5";
+const VER = "6";
 const FB = "10.12.2";
 const ONLINE_MS = 3 * 60 * 1000;
 const $ = (s, r = document) => r.querySelector(s);

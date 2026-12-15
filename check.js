@@ -50,7 +50,13 @@ function tokenOptions(t) {
   if (/^0\d+$/.test(t)) return [[...t].map((d) => ONES[+d]).join(" ")]; // 071 → zero seven one
   if (/^\d+$/.test(t)) return [numWords(parseInt(t, 10))];
   let m = t.match(/^(\d+)(st|nd|rd|th)$/);
-  if (m) { const w = ordWords(parseInt(m[1], 10)); if (w) return [w]; }
+  if (m) {
+    // faqat to'g'ri qo'shimcha: 1st, 2nd, 3rd, 4th, 11th–13th, 21st, 22nd ... ("22th", "3th" — xato, so'z sifatida qoladi)
+    const v = parseInt(m[1], 10), l2 = v % 100, l1 = v % 10;
+    const suf = l2 >= 11 && l2 <= 13 ? "th" : l1 === 1 ? "st" : l1 === 2 ? "nd" : l1 === 3 ? "rd" : "th";
+    if (m[2] === suf) { const w = ordWords(v); if (w) return [w]; }
+    return [t];
+  }
   if ((m = t.match(/^(\w+)n't$/))) return [m[1] + " not"];
   if ((m = t.match(/^(\w+)'m$/))) return [m[1] + " am"];
   if ((m = t.match(/^(\w+)'re$/))) return [m[1] + " are"];
