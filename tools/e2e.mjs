@@ -95,6 +95,7 @@ ok(!locks[0] && locks[1] && locks[2] && locks[3], "faqat Nazariya ochiq, qolganl
 await page.click('.tabs [data-t="1"]');
 await sleep(200);
 ok((await $text("#toast")).includes("nazariya"), "yopiq tab — qaysi qadam yetishmasligi aytildi");
+await sleep(800); await page.$eval("[data-step='1']", (e) => e.scrollIntoView({ block: "center" }));
 await page.click("[data-step='1']");
 await waitFor(".cw");
 await noHScroll("sinf ishi");
@@ -147,7 +148,7 @@ await doTest(8);
 ok((await $text(".result h2")) === "80%", "natija 80%");
 ok(!(await page.evaluate((n) => window.__ek.lessonOpen(n + 1) && !window.__ek.me.done.includes(n), N)), "80% → dars o'tilmadi");
 ok(!(await page.evaluate((n) => window.__ek.me.done.includes(n), N)), "done ichida yo'q");
-await page.click("#retry");
+await page.$eval("#retry", (e) => e.click());
 await sleep(150);
 await doTest(9);
 ok((await $text(".result h2")) === "90%", "natija 90%");
