@@ -4,7 +4,9 @@
 import { serve, launch } from "./lib.mjs";
 
 const N = +(process.argv[2] || 1);
-const { srv, url } = await serve();
+const local = process.env.BASE ? null : await serve();
+const srv = local ? local.srv : { close() {} };
+const url = process.env.BASE || local.url;
 const browser = await launch();
 const page = await browser.newPage();
 await page.setViewport({ width: 360, height: 740, isMobile: true, hasTouch: true });
