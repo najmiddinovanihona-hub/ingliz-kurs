@@ -1,9 +1,9 @@
 // English Kursi — butun mantiq (login, kurs, dars, admin)
-import { STAGES, TOTAL, READY, PASS, HW_PASS, LESSONS, lessonInfo, stageOf, pad, levelOf } from "./data.js?v=3";
-import { checkAns } from "./check.js?v=3";
-import { firebaseConfig, ADMIN_NAME, EMAIL_DOMAIN, SITE_URL } from "./config.js?v=3";
+import { STAGES, TOTAL, READY, PASS, HW_PASS, LESSONS, lessonInfo, stageOf, pad, levelOf } from "./data.js?v=4";
+import { checkAns } from "./check.js?v=4";
+import { firebaseConfig, ADMIN_NAME, EMAIL_DOMAIN, SITE_URL } from "./config.js?v=4";
 
-const VER = "3";
+const VER = "4";
 const FB = "10.12.2";
 const ONLINE_MS = 3 * 60 * 1000;
 const $ = (s, r = document) => r.querySelector(s);
@@ -691,7 +691,6 @@ async function openNote(n) {
   $("#cls", body).onclick = () => dlg.close();
   const p = $("#prn", body); if (p) p.onclick = () => { document.body.classList.add("print-note"); window.print(); setTimeout(() => document.body.classList.remove("print-note"), 500); };
 }
-$("#dlg").addEventListener("click", (e) => { if (e.target.id === "dlg") e.target.close(); });
 
 /* ================= ADMIN ================= */
 let adminTimer = null;

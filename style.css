@@ -179,16 +179,17 @@ input[type=radio]{width:20px;height:20px;min-height:0;accent-color:var(--red);fl
 #toast.good{border-color:var(--grn)} #toast.bad{border-color:var(--red)} #toast.warn{border-color:var(--yel)}
 
 /* Dialog — daftar */
-dialog{width:min(760px,96vw);max-height:92vh;padding:0;border:1px solid var(--line);border-radius:var(--r);background:var(--card);color:var(--ink)}
+dialog{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;inset:0;padding:0;border:0;border-radius:0;background:var(--card);color:var(--ink);overflow:auto}
+body:has(dialog[open]){overflow:hidden}
 dialog::backdrop{background:rgba(10,0,2,.7)}
-#dlgBody{padding:14px 16px 20px}
-.dlg-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;position:sticky;top:-14px;background:var(--card);padding:8px 0;z-index:2}
+#dlgBody{padding:0 16px 24px;max-width:900px;margin:0 auto}
+.dlg-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;position:sticky;top:0;background:var(--card);padding:12px 0;z-index:2}
 .dlg-head h2{margin:0;font-size:1.2rem}
 .notebook{color:#1f2a44;background-color:#fdfcf7;background-image:linear-gradient(to right,transparent 46px,#f3a6ad 46px,#f3a6ad 48px,transparent 48px),repeating-linear-gradient(to bottom,transparent 0,transparent 31px,#c9d8ef 31px,#c9d8ef 32px);line-height:32px;padding:16px 16px 16px 60px;border-radius:12px;font-size:1rem}
 .notebook h2,.notebook h3,.notebook h4{color:#9f1239;line-height:32px;margin:0;font-size:1.15rem}
 .notebook p,.notebook ul,.notebook ol{margin:0}
 .notebook table{background:#fff;line-height:1.5;color:#1f2a44;display:block;max-width:100%;overflow-x:auto}
-@media (max-width:520px){.notebook{padding:12px 10px 12px 34px;font-size:.95rem;background-image:linear-gradient(to right,transparent 24px,#f3a6ad 24px,#f3a6ad 26px,transparent 26px),repeating-linear-gradient(to bottom,transparent 0,transparent 31px,#c9d8ef 31px,#c9d8ef 32px)}.notebook th,.notebook td{padding:5px 6px}#dlgBody{padding:10px 10px 16px}}
+@media (max-width:520px){.notebook{padding:12px 10px 12px 34px;font-size:.95rem;background-image:linear-gradient(to right,transparent 24px,#f3a6ad 24px,#f3a6ad 26px,transparent 26px),repeating-linear-gradient(to bottom,transparent 0,transparent 31px,#c9d8ef 31px,#c9d8ef 32px)}.notebook th,.notebook td{padding:5px 6px}#dlgBody{padding:0 10px 16px}}
 .notebook th,.notebook td{border-color:#c9d8ef}
 .notebook th{background:#fdeef0}
 .notebook .box,.notebook .remember{background:#fff7d6;border:1.5px dashed #d4a017;border-radius:10px;padding:4px 12px;margin:8px 0;color:#1f2a44}
@@ -241,7 +242,7 @@ dialog::backdrop{background:rgba(10,0,2,.7)}
 /* Chop etish: faqat daftar konspekti */
 @media print{
   body.print-note>*:not(dialog){display:none!important}
-  body.print-note dialog{position:static;width:100%;max-height:none;border:0;box-shadow:none;background:#fff}
+  body.print-note dialog{position:static;width:100%;height:auto;overflow:visible;max-height:none;border:0;box-shadow:none;background:#fff}
   body.print-note .dlg-head div{display:none}
   body.print-note .say{display:none}
   .notebook{-webkit-print-color-adjust:exact;print-color-adjust:exact}
