@@ -66,8 +66,8 @@ Bitta aniq to'g'ri javob bo'lsin.
 ```js
 export default { n: 1, title: "Alifbo va tovushlar", html: String.raw`...` };
 ```
-Matn hajmi (teglarsiz) **1200–2500 belgi**: asosiy qoidalar, `<table>`, 3 ta "Namuna" (`<p><b>Namuna 1:</b> ...</p>`),
-`<div class="remember"><b>Eslab qol!</b> ...</div>`, yangi so'zlar ro'yxati (so'z — tarjima). Sarlavhalar `<h3>`.
+Matn hajmi (teglarsiz) **2500–4500 belgi** (o'quvchilar daftarga ko'proq yozishi kerak): asosiy qoidalar, `<table>`, 3 ta "Namuna" (`<p><b>Namuna 1:</b> ...</p>`),
+`<div class="remember"><b>Eslab qol!</b> ...</div>`, qoidalar jadvali + har qoida uchun 2–3 misol, "Xatolar" bo'limi (❌ → ✅). Yangi so'zlar ro'yxatini D ga YOZMANG: ilova nazariyadagi `.vcard` kartochkalardan avtomatik lug'at jadvali (so'z, talaffuz, tarjima, misol) va 12 ta misol gap qo'shadi. Shuning uchun nazariyada **kamida 16–24 ta `.vcard`** bo'lsin, har birida `.tr` va `<em class="en">` misol. Sarlavhalar `<h3>`.
 Daftar varag'iga o'xshash fon ilovada tayyor.
 
 ## 3. `slides/SNN.html` — animatsiyali prezentatsiya

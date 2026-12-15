@@ -1,0 +1,47 @@
+// Bosqichlar ketma-ketligi: 1-bosqich testi → 2-bosqich ochiladi; 2-bosqich darslari → 2-bosqich testi
+import { serve, launch, useDemo } from "./lib.mjs";
+import { STAGES, PASS } from "../data.js";
+const S = +(process.argv[2] || 1); // tekshiriladigan bosqich indeksi (0 dan)
+const { srv, url } = await serve(); const b = await launch(); const p = await b.newPage(); await useDemo(p);
+const errs = []; p.on("pageerror", (e) => errs.push(e.message));
+let bad = 0; const ok = (c, m) => { console.log(`  ${c ? "✓" : "✗"} ${m}`); if (!c) bad++; };
+await p.setViewport({ width: 390, height: 844 });
+await p.goto(url + "/index.html", { waitUntil: "networkidle0" });
+await p.type("[name=name]", "admin"); await p.type("[name=code]", "admin"); await p.click("[type=submit]");
+await p.waitForSelector("#addf");
+await p.type("#addf [name=name]", "Sinov"); await p.type("#addf [name=code]", "sinov123"); await p.click("#addf [type=submit]");
+await p.waitForSelector("#inv textarea");
+await p.click("#logout"); await p.waitForSelector("#lf");
+await p.type("[name=name]", "Sinov"); await p.type("[name=code]", "sinov123"); await p.click("[type=submit]");
+await p.waitForSelector(".hero");
+ok(!(await p.evaluate(() => window.__ek.isAdmin)), "o'quvchi sifatida kirildi");
+const ls = STAGES[S].lessons.map((l) => l.n), first = ls[0];
+const ek = (f, ...a) => p.evaluate(f, ...a);
+const setMe = (patch) => ek((patch) => Object.assign(window.__ek.me, patch), patch);
+const prevDone = STAGES.slice(0, S).flatMap((s) => s.lessons.map((l) => l.n));
+await setMe({ done: prevDone, tests: Object.fromEntries(prevDone.map((n) => [n, 100])), stage: {} });
+ok(!(await ek((n) => window.__ek.lessonOpen(n), first)), `${first}-dars yopiq (oldingi bosqich testi topshirilmagan)`);
+await setMe({ stage: { [S - 1]: 85 } });
+ok(!(await ek((n) => window.__ek.lessonOpen(n), first)), `oldingi bosqich testi 85% → ${first}-dars hali yopiq`);
+await setMe({ stage: { [S - 1]: PASS } });
+ok(await ek((n) => window.__ek.lessonOpen(n), first), `oldingi bosqich testi ${PASS}% → ${first}-dars ochildi`);
+ok(!(await ek((n) => window.__ek.lessonOpen(n), first + 1)), `${first + 1}-dars hali yopiq`);
+ok(!(await ek((s) => window.__ek.stageTestOpen(s), S)), "bosqich testi yopiq");
+const all = [...prevDone, ...ls];
+await setMe({ done: all, tests: Object.fromEntries(all.map((n) => [n, 100])) });
+ok(await ek((s) => window.__ek.stageTestOpen(s), S), "barcha darslar 90%+ → bosqich testi ochildi");
+await ek((s) => (location.hash = `stage/${s}`), S);
+await p.waitForSelector("#finish", { timeout: 15000 });
+const nq = await p.$$eval(".test .card, .test li", (x) => x.length);
+const want = ls.length * 10;
+const info = await p.$eval("#tb .hwinfo", (e) => e.textContent);
+ok(info.includes(`${want} ta savol`), `bosqich testi: ${want} ta savol (${info.trim().slice(0, 60)})`);
+// hammasini to'g'ri belgilab yakunlash
+const T = await ek(async (ls) => { let c = []; for (const n of ls) c = c.concat((await import(`./lessons/L${String(n).padStart(2, "0")}.js`)).default.test.map((q) => q.c)); return c; }, ls);
+await ek((T) => { T.forEach((c, i) => { document.querySelectorAll(`input[name=t${i}]`)[c].checked = true; }); document.querySelector("#finish").click(); }, T);
+await new Promise((r) => setTimeout(r, 400));
+ok((await p.$eval(".result h2", (e) => e.textContent)) === "100%", "hammasi to'g'ri → 100%");
+ok((await ek((s) => window.__ek.me.stage[s], S)) === 100, "natija saqlandi");
+console.log("xatolar:", errs.length ? errs : "yo'q"); if (errs.length) bad++;
+console.log(bad ? `✗ ${bad} ta muammo` : "✓ Bosqich oqimi to'g'ri");
+await b.close(); srv.close(); process.exit(bad ? 1 : 0);

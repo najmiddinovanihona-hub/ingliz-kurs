@@ -15,7 +15,7 @@ const RAW = [
   ["B2: Imtihonga tayyorgarlik", [["Past Perfect"], ["Third Conditional"], ["Collocations"], ["Reading strategiyalari"], ["Listening strategiyalari"], ["Yakuniy takrorlash"]]],
 ];
 
-export const READY = new Set([1, 2, 3, 4, 5, 6]); // faqat tayyor darslar ochiq ko'rinadi
+export const READY = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]); // faqat tayyor darslar ochiq ko'rinadi
 export const PASS = 90;                            // test o'tish foizi
 export const HW_PASS = 70;                         // uyga vazifa: test ochilishi uchun
 export const LEVELS = ["Starter–A1", "A2", "B1–B2"]; // bosqichga qarab daraja nishoni

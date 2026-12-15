@@ -1,6 +1,6 @@
 // Dars fayllarini tekshiradi: node tools/verify-lessons.mjs [NN ...]
 // L: tuzilma, hajm, har bir saqlangan javob checkAns'dan o'tadi, test 10 ta / 4 variant / c 0..3
-// D: konspekt hajmi (matn 1200–2500 belgi)
+// D: konspekt hajmi (matn 1200–4500 belgi)
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -25,6 +25,7 @@ for (const n of ids) {
   if (h3 < 8 || h3 > 12) warn(`theory ichida ${h3} ta <h3> (8–12 kerak)`);
   if (!/class="[^"]*\ben\b/.test(th)) warn(`theory'da class="en" misollar yo'q (🔊 tugmalari uchun)`);
   if (!/vcard/.test(th)) warn(`theory'da lug'at kartochkalari (.vcard) yo'q`);
+  if (n > 6 && (th.match(/class="vcard/g) || []).length < 16) warn(`lug'at kartochkalari ${(th.match(/class="vcard/g) || []).length} ta (>=16 kerak — daftardagi lug'at jadvali shulardan yasaladi)`);
   const cw = L.classwork || [];
   if (cw.length < 10 || cw.length > 12) warn(`classwork ${cw.length} ta (10–12 kerak)`);
   cw.forEach((c, i) => { if (!c.q || !c.a) warn(`classwork[${i}] q yoki a bo'sh`); });
@@ -62,7 +63,7 @@ for (const n of ids) {
     const D = (await import(pathToFileURL(dp).href + "?t=" + Date.now())).default;
     const dl = text(D.html).length;
     if (D.n !== n) warn(`D.n=${D.n}`);
-    if (dl < 1200 || dl > 2500) warn(`D matni ${dl} belgi (1200–2500 kerak)`);
+    if (dl < 1200 || dl > 4500) warn(`D matni ${dl} belgi (1200–4500 kerak)`);
     if (!/Eslab qol/i.test(D.html)) warn("D'da «Eslab qol!» bloki yo'q");
     if ((D.html.match(/Namuna/g) || []).length < 3) warn("D'da 3 ta «Namuna» yo'q");
     if (!/<table/i.test(D.html)) warn("D'da jadval yo'q");
