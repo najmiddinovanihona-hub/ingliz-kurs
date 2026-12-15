@@ -1,7 +1,7 @@
 // Sayt oqimini DEMO rejimda tekshiradi (Firebase'siz): node tools/e2e.mjs [darsRaqami=1]
 // admin → o'quvchi qo'shish → o'quvchi: ketma-ket ochilish (69%/70%, 80%/90%) → admin: natijalar, kirishlar, o'chirish, qayta qo'shish.
 // Har sahifada 360 px kenglikda gorizontal skroll yo'qligi va konsol xatolari tekshiriladi.
-import { serve, launch } from "./lib.mjs";
+import { useDemo, serve, launch } from "./lib.mjs";
 
 const N = +(process.argv[2] || 1);
 const local = process.env.BASE ? null : await serve();
@@ -9,6 +9,7 @@ const srv = local ? local.srv : { close() {} };
 const url = process.env.BASE || local.url;
 const browser = await launch();
 const page = await browser.newPage();
+await useDemo(page);
 await page.setViewport({ width: 360, height: 740, isMobile: true, hasTouch: true });
 await page.setUserAgent("Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36");
 const errs = [];

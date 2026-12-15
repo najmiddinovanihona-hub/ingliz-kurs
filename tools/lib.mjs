@@ -39,3 +39,11 @@ export async function launch() {
 }
 
 export const pad = (n) => String(n).padStart(2, "0");
+
+// Lokal sinovlar uchun: config.js o'rniga DEMO sozlama (Firebase'ga yozilmaydi)
+export async function useDemo(page) {
+  await page.setRequestInterception(true);
+  page.on("request", (r) => (new URL(r.url()).pathname.endsWith("/config.js")
+    ? r.respond({ contentType: "text/javascript", body: 'export const firebaseConfig={apiKey:"PASTE"};export const ADMIN_NAME="admin";export const EMAIL_DOMAIN="example.com";export const SITE_URL="";' })
+    : r.continue()));
+}

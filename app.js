@@ -1,9 +1,9 @@
 // English Kursi — butun mantiq (login, kurs, dars, admin)
-import { STAGES, TOTAL, READY, PASS, HW_PASS, LESSONS, lessonInfo, stageOf, pad, levelOf } from "./data.js?v=2";
-import { checkAns } from "./check.js?v=2";
-import { firebaseConfig, ADMIN_NAME, EMAIL_DOMAIN, SITE_URL } from "./config.js?v=2";
+import { STAGES, TOTAL, READY, PASS, HW_PASS, LESSONS, lessonInfo, stageOf, pad, levelOf } from "./data.js?v=3";
+import { checkAns } from "./check.js?v=3";
+import { firebaseConfig, ADMIN_NAME, EMAIL_DOMAIN, SITE_URL } from "./config.js?v=3";
 
-const VER = "2";
+const VER = "3";
 const FB = "10.12.2";
 const ONLINE_MS = 3 * 60 * 1000;
 const $ = (s, r = document) => r.querySelector(s);
@@ -637,14 +637,53 @@ async function renderStageTest(s) {
 }
 
 /* ================= DAFTARGA KO'CHIRISH ================= */
+// Nazariyadagi lug'at kartochkalari va misollardan daftar uchun jadvallar yasaymiz
+function notebookExtras(L) {
+  const tpl = document.createElement("template");
+  tpl.innerHTML = L?.theory || "";
+  const txt = (el) => (el ? el.textContent.replace(/\s+/g, " ").trim() : "");
+  const seen = new Set();
+  const words = [];
+  for (const c of tpl.content.querySelectorAll(".vcard")) {
+    const w = txt(c.querySelector(".w") || c.querySelector(".en"));
+    if (!w || seen.has(w.toLowerCase())) continue;
+    seen.add(w.toLowerCase());
+    words.push({ w, tr: txt(c.querySelector(".tr")), uz: txt(c.querySelector(".uz")), ex: txt(c.querySelector("em")) });
+  }
+  const exs = [], exSeen = new Set();
+  for (const e of tpl.content.querySelectorAll(".ex")) {
+    const en = txt(e.querySelector(".en")), uz = txt(e.querySelector(".uz"));
+    if (!en || !uz || exSeen.has(en) || en.length > 90) continue;
+    exSeen.add(en); exs.push({ en, uz });
+    if (exs.length >= 12) break;
+  }
+  let h = "";
+  if (words.length) h += `<h3>📖 Lug'at — daftarga yozing (${words.length} ta so'z)</h3>
+    <table class="vocab-t"><tr><th>№</th><th>So'z va talaffuz</th><th>Tarjima va misol</th></tr>
+    ${words.map((v, i) => `<tr><td>${i + 1}</td><td><b class="en" data-say="${esc(v.w)}">${esc(v.w)}</b><br><span class="tr">${esc(v.tr)}</span></td><td><b>${esc(v.uz)}</b>${v.ex ? `<br><i>${esc(v.ex)}</i>` : ""}</td></tr>`).join("")}</table>
+    <p class="tip-line">✍️ Har bir so'zni daftarga 3 marta yozing va ovoz chiqarib talaffuz qiling.</p>`;
+  if (exs.length) h += `<h3>📝 Misol gaplar — ko'chirib yozing</h3><ol class="ex-list">${exs.map((x) => `<li><span class="en">${esc(x.en)}</span><br><span class="uz">${esc(x.uz)}</span></li>`).join("")}</ol>`;
+  return h;
+}
+
 async function openNote(n) {
   const dlg = $("#dlg"), body = $("#dlgBody");
   body.innerHTML = `<div class="loading"><span class="spin"></span></div>`;
   dlg.showModal();
   try {
-    const m = await import(`./lessons/D${pad(n)}.js?v=${VER}`);
+    const [m, L] = await Promise.all([import(`./lessons/D${pad(n)}.js?v=${VER}`), loadLesson(n).catch(() => null)]);
     const D = m.default;
-    body.innerHTML = `<div class="dlg-head"><h2>📒 ${esc(D.title)}</h2><div><button class="btn sm" id="prn">🖨 Chop etish</button> <button class="btn sm ghost" id="cls">✕</button></div></div><div class="notebook">${D.html}</div>`;
+    body.innerHTML = `<div class="dlg-head"><h2>📒 ${esc(D.title)}</h2><div><button class="btn sm" id="prn">🖨 Chop etish</button> <button class="btn sm ghost" id="cls">✕</button></div></div><div class="notebook">${D.html}${notebookExtras(L)}</div>`;
+    // Konspektdagi qisqa "Yangi so'zlar" ro'yxati to'liq lug'at jadvali bilan takrorlanmasin
+    const nb = $(".notebook", body);
+    if (nb.querySelector(".vocab-t")) {
+      for (const h of [...nb.querySelectorAll("h3")]) {
+        if (!/yangi so'zlar|so'zlar ro'yxati/i.test(h.textContent) || h.textContent.includes("📖")) continue;
+        let el = h.nextElementSibling;
+        while (el && el.tagName !== "H3") { const nx = el.nextElementSibling; el.remove(); el = nx; }
+        h.remove();
+      }
+    }
     addSayButtons(body);
   } catch (e) {
     body.innerHTML = `<p class="err">Konspektni yuklab bo'lmadi.</p><button class="btn sm ghost" id="cls">Yopish</button>`;

@@ -1,8 +1,9 @@
 // Har dars: 4 tab + konspekt admin rejimida brauzerda ochiladi, konsol xatosiz, 360 px da gorizontal skroll yo'q.
-import { serve, launch, ROOT } from "./lib.mjs";
+import { useDemo, serve, launch, ROOT } from "./lib.mjs";
 import { READY } from "../data.js";
 import fs from "node:fs";
 const { srv, url } = await serve(); const b = await launch(); const p = await b.newPage();
+await useDemo(p);
 await p.setViewport({ width: 360, height: 740 });
 const errs = []; p.on("pageerror", (e) => errs.push(e.message)); p.on("console", (m) => { if (m.type() === "error") errs.push(m.text()); });
 await p.goto(url + "/index.html", { waitUntil: "networkidle0" });
