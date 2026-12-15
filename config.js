@@ -2,12 +2,12 @@
 // Qiymatlarni shu yerga qo'ying. apiKey "PASTE..." bo'lib turgan paytda sayt DEMO rejimda ishlaydi
 // (ma'lumotlar faqat shu brauzerning localStorage'ida saqlanadi — sinash uchun).
 export const firebaseConfig = {
-  apiKey: "PASTE_API_KEY",
-  authDomain: "PASTE_PROJECT.firebaseapp.com",
-  projectId: "PASTE_PROJECT",
-  storageBucket: "PASTE_PROJECT.appspot.com",
-  messagingSenderId: "PASTE",
-  appId: "PASTE",
+  apiKey: "AIzaSyAVrtoykR8UiLSK4lFFmWV11kHVViEn6iw",
+  authDomain: "ingliz-kurs.firebaseapp.com",
+  projectId: "ingliz-kurs",
+  storageBucket: "ingliz-kurs.firebasestorage.app",
+  messagingSenderId: "516419344577",
+  appId: "1:516419344577:web:60fb7c9bea7fef70ab1c40",
 };
 
 // Admin kirish ismi. Email: ADMIN_NAME + "@" + EMAIL_DOMAIN (firestore.rules ichidagi email bilan bir xil bo'lsin!)
