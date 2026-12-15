@@ -139,6 +139,7 @@ await waitFor(".test");
 await noHScroll("test");
 const T = await page.evaluate(async (n) => (await import(`./lessons/L${String(n).padStart(2, "0")}.js`)).default.test.map((q) => q.c), N);
 async function doTest(right) {
+  await waitFor("#finish");
   await page.evaluate((T, right) => { T.forEach((c, i) => { const rs = document.querySelectorAll(`input[name=t${i}]`); rs[i < right ? c : (c + 1) % 4].checked = true; }); document.querySelector("#finish").click(); }, T, right);
   await sleep(250);
 }
