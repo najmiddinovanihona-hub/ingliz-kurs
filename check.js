@@ -81,7 +81,14 @@ function base(s) {
 }
 
 // Matnning barcha "teng" shakllari (masalan, she's → she is / she has)
+const LEAD = { m: ["am"], re: ["are"], ve: ["have"], ll: ["will"], s: ["is", "has"], d: ["would", "had"] };
 export function variants(s) {
+  // Bo'sh joyga ega-siz qisqartma yozilsa ("'m thinking", "'s cooking") — to'liq shaklga tenglashtiramiz
+  const lead = String(s ?? "").trim().match(/^['’‘ʻʼ`](m|re|ve|ll|s|d)(?=\s)/i);
+  if (lead) {
+    const rest = String(s).trim().slice(lead[0].length);
+    return [...new Set(LEAD[lead[1].toLowerCase()].flatMap((w) => variants(w + rest)))];
+  }
   const toks = base(s).split(" ").filter(Boolean);
   let out = [""];
   for (let k = 0; k < toks.length; k++) {
